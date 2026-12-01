@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillBridge AI – Smart Invoice & Payment Follow-up Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand"><span class="logo" aria-hidden="true">B</span><div><b>BillBridge AI</b><small>Invoice follow-ups</small></div></div>
+    <nav id="nav">
+      <a href="#dashboard" data-page="dashboard">Dashboard</a>
+      <a href="#invoices" data-page="invoices">Invoices</a>
+      <a href="#reminders" data-page="reminders">Reminder generator</a>
+      <a href="#followups" data-page="followups">Follow-up suggestions</a>
+      <a href="#customers" data-page="customers">Customers</a>
+    </nav>
+    <div class="side-foot">
+      <span class="badge demo">DEMO DATA</span>
+      <p>Fictional customers and invoices. Nothing leaves your browser.</p>
+      <button class="btn ghost light" id="resetBtn">Reset sample data</button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <span class="badge demo">DEMO DATA</span>
+      <button class="btn primary" id="newInvoiceBtn">+ New invoice</button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Invoice form -->
+<dialog id="invDialog" aria-labelledby="invDlgTitle">
+  <form id="invForm" novalidate>
+    <h2 id="invDlgTitle">New invoice</h2>
+    <div class="grid2">
+      <div class="field"><label for="fNo">Invoice number</label><input id="fNo" name="no" required><small class="err" id="eNo"></small></div>
+      <div class="field"><label for="fCust">Customer name</label><input id="fCust" name="customer" list="custList" required><datalist id="custList"></datalist><small class="err" id="eCust"></small></div>
+      <div class="field"><label for="fContact">Customer contact (phone or email)</label><input id="fContact" name="contact" required><small class="err" id="eContact"></small></div>
+      <div class="field"><label for="fAmt">Invoice amount (₹)</label><input id="fAmt" name="amount" type="number" min="1" step="0.01" required><small class="err" id="eAmt"></small></div>
+      <div class="field"><label for="fIssue">Issue date</label><input id="fIssue" name="issue" type="date" required><small class="err" id="eIssue"></small></div>
+      <div class="field"><label for="fDue">Due date</label><input id="fDue" name="due" type="date" required><small class="err" id="eDue"></small></div>
+    </div>
+    <label class="check"><input type="checkbox" id="fPaid"> This invoice is already paid</label>
+    <div class="dlg-actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Save invoice</button></div>
+  </form>
+</dialog>
+
+<!-- Confirm -->
+<dialog id="confirmDialog" aria-labelledby="cfTitle">
+  <h2 id="cfTitle">Please confirm</h2>
+  <p id="cfText"></p>
+  <div class="dlg-actions"><button class="btn ghost" data-close>Cancel</button><button class="btn danger" id="cfOk">Confirm</button></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>
